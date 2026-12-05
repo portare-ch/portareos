@@ -2,8 +2,8 @@
 # Copyright (C) 2026-present PortareOS (https://github.com/portare-ch)
 
 PKG_NAME="hakux-lr"
-PKG_VERSION="0.39.0"
-PKG_SHA256="6592a5f08fe949971405f565a391b389bc136e9b05c00cff8693a8468dd532a5"
+PKG_VERSION="0.39.1"
+PKG_SHA256="94829c40abd9e9f85bc95de2eca177fe4f8aa7bae7fb70331804216b3f0e9f52"
 PKG_ARCH="aarch64"
 PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/portare-ch/hakuX-lr"
