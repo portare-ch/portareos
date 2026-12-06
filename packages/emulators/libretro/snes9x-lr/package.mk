@@ -2,8 +2,8 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="snes9x-lr"
-PKG_VERSION="204ea1c0b851f960cbf223075eb1c25641cb483c"
-PKG_SHA256="506b07a775401f9357258fdae0fb0638a6e0f82093657d294aa51c046dcee67c"
+PKG_VERSION="f79edacc82d318420d463403b02bd7f4c2582566"
+PKG_SHA256="eead7147caed7a4fd09d7f5bf37fedc5afae9fe96d1d376982a39d2d9becc706"
 PKG_LICENSE="Non-commercial"
 PKG_SITE="https://github.com/libretro/snes9x"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
