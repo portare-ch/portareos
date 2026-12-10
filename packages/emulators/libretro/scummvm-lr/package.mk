@@ -2,8 +2,8 @@
 # Copyright (C) 2026-present PortareOS (https://github.com/portare-ch)
 
 PKG_NAME="scummvm-lr"
-PKG_VERSION="e0ddc60bfabb1efdf1e135006c8914ca59d0596c"
-PKG_SHA256="2f87ca94ce79af39571951f797712e350870c3e56f5b5d288328f377f73d15f9"
+PKG_VERSION="9ca99835452ed8a1c2ef22d6e30a4795e5417877"
+PKG_SHA256="8c465cf6cfbb41fd8ec1b882ee8b45a5e7ac7bc2d45db6beec983391ea3861e4"
 PKG_LICENSE="GPLv3"
 PKG_SITE="https://github.com/libretro/scummvm"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
