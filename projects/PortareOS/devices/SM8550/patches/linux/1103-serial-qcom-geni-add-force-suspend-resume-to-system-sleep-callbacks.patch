@@ -8,7 +8,6 @@ resumes the port and unmasks the IRQ, and a failed force resume unmasks
 it, so neither failure leaves a non-console UART with its IRQ disabled.
 ---
 diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/qcom_geni_serial.c
-index 11d6163ae..d45b5d23e 100644
 --- a/drivers/tty/serial/qcom_geni_serial.c
 +++ b/drivers/tty/serial/qcom_geni_serial.c
 @@ -2129,7 +2129,12 @@ static int qcom_geni_serial_suspend(struct device *dev)
@@ -37,4 +36,4 @@ index 11d6163ae..d45b5d23e 100644
 +		}
  	}
  
- 	ret = uart_resume_port(private_data->drv, uport);
+ 	if (console_suspend_enabled && uart_console(uport)) {
