@@ -39,7 +39,15 @@ _repo_exists_and_valid() {
     pushd "${PACKAGE}" > /dev/null
     _clean_repo || return 1
 
-    if ! git ls-remote . | grep -q -m1 "^${PKG_VERSION}"; then
+    # Both checks below read git's output into a variable before grepping it.
+    # Piped straight into grep -q, grep exits on its first match, git dies of
+    # SIGPIPE writing the rest, and pipefail makes that a failed pipeline -
+    # which an "if" reads as no match. The submodule check then passed a
+    # flycast-lr clone killed mid-fetch, and five retries in a row unpacked
+    # it without glslang.
+    local refs submodule_status
+
+    if ! refs=$(git ls-remote .) || ! grep -q -m1 "^${PKG_VERSION}" <<<"${refs}"; then
       echo "ERROR: ${PACKAGE}: failed to determine git HEAD" >&2
       return 1
     fi
@@ -59,7 +67,8 @@ _repo_exists_and_valid() {
     # the whole build - leaves HEAD right and the submodules empty, and the
     # checks above passed that: dolphin-lr reused such a clone on every
     # retry and failed in configure on Externals/*.
-    if git submodule status --recursive | grep -q '^[-+U]'; then
+    if ! submodule_status=$(git submodule status --recursive) ||
+       grep -q '^[-+U]' <<<"${submodule_status}"; then
       echo "ERROR: ${PACKAGE}: submodules missing or not at their recorded commits" >&2
       return 1
     fi

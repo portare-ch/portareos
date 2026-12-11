@@ -1,17 +1,23 @@
+From: PortareOS <hello@portare.org>
+Subject: [PATCH] keep the PSP folder inside a memory stick folder named "psp"
+
+PPSSPP takes a memory stick folder that is itself called PSP, in any
+case, to be the PSP folder. RetroArch saves next to the games here, so
+the memory stick is ~/roms/psp, and saves would move from
+~/roms/psp/PSP/SAVEDATA, where every install has them, up to
+~/roms/psp/SAVEDATA.
+
 diff --git a/Core/Util/PathUtil.cpp b/Core/Util/PathUtil.cpp
 --- a/Core/Util/PathUtil.cpp
 +++ b/Core/Util/PathUtil.cpp
-@@ -45,12 +45,7 @@
- Path GetSysDirectory(PSPDirectories directoryType) {
- 	const Path &memStickDirectory = g_Config.memStickDirectory;
- 	Path pspDirectory;
+@@ -95,10 +95,6 @@ static Path PreferUpperCaseDir(const Path &parent, const char *upperCase, const
+ }
+ 
+ Path GetPSPFolderOf(const Path &memStickDirectory) {
 -	if (!strcasecmp(memStickDirectory.GetFilename().c_str(), "PSP")) {
 -		// Let's strip this off, to easily allow choosing a root directory named "PSP" on Android.
--		pspDirectory = memStickDirectory;
--	} else {
--		pspDirectory = memStickDirectory / "PSP";
+-		return memStickDirectory;
 -	}
-+	pspDirectory = memStickDirectory / "PSP";
-
- 	switch (directoryType) {
- 	case DIRECTORY_PSP:
+ 	return memStickDirectory / "PSP";
+ }
+ 

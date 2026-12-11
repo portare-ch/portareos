@@ -40,6 +40,14 @@ than being pinned to a checksum nobody verified. That is also what makes
 following release tags safe: if a guessed URL does not exist, the result
 is a skip line, never a bad pin.
 
+It never moves a pin onto a source the package's patches do not apply to.
+The new source is fetched and every patch applied to it, in the order and
+with the commands scripts/unpack uses; a pin that fails is left where it
+was and the report names the patch. Nothing in a recipe ties a patch to
+the commit it was written against, so before this check five merged bumps
+in a row broke the nightly at UNPACK. Applying is all it proves: whether
+the result compiles is still the build's to say.
+
 And it is opt-out: put
 
     # bump-ignore: <reason>
@@ -49,6 +57,10 @@ the report, so a pin that is deliberately behind says why.
 
 Usage:
     tools/bump-emulator-pins [--dry-run] [--only NAME ...] [--report FILE]
+    tools/bump-emulator-pins --check-patches [--only NAME ...]
+
+--check-patches moves nothing: it applies each package's patches to the
+source it is pinned to now, and exits 1 if any does not apply.
 """
 
 import argparse
@@ -56,8 +68,11 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -87,21 +102,97 @@ def api(url):
         return json.load(r)
 
 
-def sha256_of(url):
-    """Stream the tarball and hash it. Never holds the whole file in memory."""
+def sha256_of(url, keep=None):
+    """Stream the tarball and hash it. Never holds the whole file in memory.
+
+    With `keep`, the bytes are also written there, so the patches can be
+    tried on the archive that was hashed rather than on a second download.
+    """
     req = urllib.request.Request(url, headers=dict(UA))
     h = hashlib.sha256()
     size = 0
-    with urllib.request.urlopen(req, timeout=600) as r:
-        while True:
-            chunk = r.read(1 << 20)
-            if not chunk:
-                break
-            h.update(chunk)
-            size += len(chunk)
+    out = open(keep, "wb") if keep else None
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            while True:
+                chunk = r.read(1 << 20)
+                if not chunk:
+                    break
+                h.update(chunk)
+                size += len(chunk)
+                if out:
+                    out.write(chunk)
+    finally:
+        if out:
+            out.close()
     if size == 0:
         raise ValueError("downloaded 0 bytes")
     return h.hexdigest(), size
+
+
+def patches_of(pkg_dir):
+    """The package's patches, in the order scripts/unpack applies them."""
+    return (sorted(pkg_dir.glob("patches/*.patch"))
+            + sorted(pkg_dir.glob("patches/aarch64/*.patch")))
+
+
+def sh(cmd, cwd, stdin=None):
+    r = subprocess.run(cmd, cwd=cwd, input=stdin, capture_output=True)
+    if r.returncode:
+        tail = (r.stderr or r.stdout).decode(errors="replace").strip()
+        raise RuntimeError(f"{' '.join(cmd[:3])}: {tail.splitlines()[-1] if tail else r.returncode}")
+    return r.stdout.decode(errors="replace")
+
+
+def git_at(url, sha, dest):
+    """`sha` of `url` checked out in `dest`, without history or submodules."""
+    dest.mkdir(parents=True, exist_ok=True)
+    sh(["git", "init", "-q"], dest)
+    sh(["git", "fetch", "-q", "--depth", "1", url, sha], dest)
+    sh(["git", "checkout", "-q", "FETCH_HEAD"], dest)
+
+
+def stale_patch(patches, repo, version, tree, archive=None):
+    """The first of `patches` that does not apply to `version`, or None.
+
+    The source is the archive just hashed, or for a ".git" recipe a
+    checkout of the commit. A checkout has no submodules, and some patches
+    reach into one (flycast-lr's first is a glslang header), so each
+    submodule a patch names is fetched at the commit the tree records.
+    """
+    if archive:
+        tree.mkdir()
+        sh(["tar", "-xf", str(archive), "--strip-components=1"], tree)
+    else:
+        origin = f"https://github.com/{repo}"
+        git_at(f"{origin}.git", version, tree)
+        named = {m.decode() for p in patches for m in
+                 re.findall(rb"^(?:---|\+\+\+) [ab]/(\S+)", p.read_bytes(), re.M)}
+        if (tree / ".gitmodules").exists():
+            for line in sh(["git", "config", "-f", ".gitmodules", "--get-regexp",
+                            r"^submodule\..*\.path$"], tree).splitlines():
+                key, sub = line.split(" ", 1)
+                if not any(n.startswith(sub + "/") for n in named):
+                    continue
+                url = sh(["git", "config", "-f", ".gitmodules",
+                          key[:-len("path")] + "url"], tree).strip()
+                if url.startswith("."):
+                    url = urllib.parse.urljoin(origin + "/", url)
+                commit = sh(["git", "ls-tree", "HEAD", "--", sub], tree).split()[2]
+                git_at(url, commit, tree / sub)
+
+    for patch in patches:
+        data = patch.read_bytes()
+        # The same split scripts/unpack makes: patch(1) cannot rename or
+        # carry binary hunks. -f is patch's answer to having no terminal
+        # to ask on, which is how the build runs it as well.
+        if re.search(rb"^(GIT binary patch|rename from|rename to)", data, re.M):
+            cmd = ["git", "apply", "-p1", "--whitespace=nowarn", "-"]
+        else:
+            cmd = ["patch", "-f", "-p1"]
+        if subprocess.run(cmd, cwd=tree, input=data, capture_output=True).returncode:
+            return patch.name
+    return None
 
 
 def one(text, key):
@@ -151,6 +242,9 @@ def main():
                     help="limit to these package directory names")
     ap.add_argument("--report", metavar="FILE",
                     help="write the markdown report here as well as stdout")
+    ap.add_argument("--check-patches", action="store_true",
+                    help="apply each package's patches to its current pin, "
+                         "move nothing, exit 1 if any does not apply")
     args = ap.parse_args()
 
     bumped, skipped, current = [], [], 0
@@ -165,6 +259,31 @@ def main():
         if args.only and name not in args.only:
             continue
         text = path.read_text()
+
+        if args.check_patches:
+            # Held pins included: bump-ignore holds a pin, it does not
+            # excuse it from building.
+            patches = patches_of(path.parent)
+            version, site = one(text, "PKG_VERSION"), one(text, "PKG_SITE")
+            url_t = one(text, "PKG_URL")
+            if not patches or None in (version, site, url_t) or "github.com/" not in site:
+                continue
+            repo = site.split("github.com/", 1)[1].strip("/")
+            with tempfile.TemporaryDirectory() as tmp:
+                try:
+                    archive = None
+                    if not url_t.endswith(".git"):
+                        archive = Path(tmp) / "source"
+                        sha256_of(expand(url_t, name, site, version), keep=archive)
+                    bad = stale_patch(patches, repo, version, Path(tmp) / "tree", archive)
+                    why = f"{bad} does not apply to {version[:12]}" if bad else None
+                except Exception as e:              # noqa: BLE001 - report, don't stop
+                    why = f"could not try the patches on {version[:12]}: {e}"
+            print(f"  {name}: {why or f'{len(patches)} apply to {version[:12]}'}",
+                  file=sys.stderr)
+            if why:
+                skipped.append((name, why))
+            continue
 
         m = re.search(r"^#\s*bump-ignore:\s*(.*)$", text, re.M)
         if m:
@@ -250,13 +369,27 @@ def main():
                 continue
 
         digest, size = None, 0
-        if tarball:
-            new_url = expand(url_t, name, site, new)
-            try:
-                digest, size = sha256_of(new_url)
-            except Exception as e:                  # noqa: BLE001 - report, don't stop
-                skipped.append((name, f"tarball not usable: {e}"))
-                continue
+        patches = patches_of(path.parent)
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "source" if tarball and patches else None
+            if tarball:
+                new_url = expand(url_t, name, site, new)
+                try:
+                    digest, size = sha256_of(new_url, keep=archive)
+                except Exception as e:              # noqa: BLE001 - report, don't stop
+                    skipped.append((name, f"tarball not usable: {e}"))
+                    continue
+            if patches:
+                to = tag if release else new[:12]
+                try:
+                    bad = stale_patch(patches, repo, new, Path(tmp) / "tree", archive)
+                except Exception as e:              # noqa: BLE001 - report, don't stop
+                    skipped.append((name, f"could not try the patches on {to}: {e}"))
+                    continue
+                if bad:
+                    skipped.append((name, f"left at {(release or version)[:12]}: "
+                                          f"{bad} does not apply to {to}"))
+                    continue
 
         if pinned_to_tag or release:
             ahead = "release"
@@ -290,6 +423,9 @@ def main():
         })
         print(f"  {name}: {version[:12]} -> {new[:12]}  (+{ahead} commits)",
               file=sys.stderr)
+
+    if args.check_patches:
+        return 1 if skipped else 0
 
     lines = []
     if bumped:
