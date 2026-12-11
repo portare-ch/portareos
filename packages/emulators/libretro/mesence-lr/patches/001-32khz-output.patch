@@ -7,26 +7,26 @@ when the core initializes. Upstream now reports the selected sample
 rate to RetroArch.
 --- a/Libretro/libretro.cpp
 +++ b/Libretro/libretro.cpp
-@@ -80,7 +80,8 @@
+@@ -82,7 +82,8 @@ static bool _hdPacksEnabled = false;
  static string _mesenVersion = "";
  static int32_t _saveStateSize = -1;
  static bool _shiftButtonsClockwise = false;
 -static int32_t _audioSampleRate = 44100;
 +static constexpr int32_t DefaultAudioSampleRate = 32000;
 +static int32_t _audioSampleRate = DefaultAudioSampleRate;
+ static bool _sortSavesBySystem = false;
+ static bool _sortSavesInitialized = false;
  
- //Include game database as a byte array (representing the MesenDB.txt file)
- #include "MesenDB.inc"
-@@ -532,7 +533,7 @@
- 
- 	RETRO_API void retro_init()
+@@ -627,7 +628,7 @@ uint32_t wavebeamPalette[0x40] { 0xFF6B6B6B, 0xFF001B88, 0xFF21009A, 0xFF40008C,
  	{
+ 		_sortSavesInitialized = false;
+ 		_sortSavesBySystem = false;
 -		_audioSampleRate = 44100;
 +		_audioSampleRate = DefaultAudioSampleRate;
  
  		struct retro_log_callback log;
  		if(env_cb(RETRO_ENVIRONMENT_GET_LOG_INTERFACE, &log)) {
-@@ -723,8 +724,8 @@
+@@ -821,8 +822,8 @@ uint32_t wavebeamPalette[0x40] { 0xFF6B6B6B, 0xFF001B88, 0xFF21009A, 0xFF40008C,
  				{{ "disabled", "Off" }, { "enabled", "On" }, { NULL, NULL }},
  				"disabled" },
  			{ MesenAudioSampleRate, "Audio - Sample Rate", "Sample Rate", "Audio output sample rate", NULL, "audio",
@@ -37,7 +37,7 @@ rate to RetroArch.
  
  			// SNES options
  			{ MesenSnesColorCorrection, "Video - SNES Color Correction", "Color Correction", "Select SNES color correction mode", NULL, "video",
-@@ -1600,7 +1601,7 @@
+@@ -1750,8 +1751,8 @@ void libretro_probe_inputs(const char* tag)
  		audioCfg.SampleRate = _audioSampleRate;
  		if(readVariable(MesenAudioSampleRate, var)) {
  			int requestedRate = atoi(var.value);
@@ -47,3 +47,4 @@ rate to RetroArch.
 +				requestedRate == 44100 || requestedRate == 48000 || requestedRate == 96000) {
  				audioCfg.SampleRate = requestedRate;
  			}
+ 

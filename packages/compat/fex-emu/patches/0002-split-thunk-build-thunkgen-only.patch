@@ -1,7 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -619,78 +619,94 @@ endif()
+@@ -738,76 +738,92 @@ endif()
  
  if (BUILD_THUNKS)
    set(FEX_PROJECT_SOURCE_DIR ${PROJECT_SOURCE_DIR})
@@ -56,7 +56,6 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 -    CODE "
 -      execute_process(COMMAND ${CMAKE_COMMAND} --build . --target install
 -        WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/Guest)"
--    DEPENDS guest-libs
 -    COMPONENT Runtime)
 -
 -  install(
@@ -64,7 +63,6 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 -    CODE "
 -      execute_process(COMMAND ${CMAKE_COMMAND} --build . --target install
 -        WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/Guest_32)"
--    DEPENDS guest-libs-32
 -    COMPONENT Runtime)
 -
 -  add_custom_target(uninstall_guest-libs
@@ -143,7 +141,6 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 +      CODE "
 +        execute_process(COMMAND ${CMAKE_COMMAND} --build . --target install
 +          WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/Guest)"
-+      DEPENDS guest-libs
 +      COMPONENT Runtime)
 +
 +    install(
@@ -151,7 +148,6 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 +      CODE "
 +        execute_process(COMMAND ${CMAKE_COMMAND} --build . --target install
 +          WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/Guest_32)"
-+      DEPENDS guest-libs-32
 +      COMPONENT Runtime)
 +
 +    add_custom_target(uninstall_guest-libs
@@ -167,4 +163,4 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 +  endif()
  endif()
  
- if (NOT MINGW AND BUILD_STEAM_SUPPORT)
+ if (BUILD_STEAM_SUPPORT)

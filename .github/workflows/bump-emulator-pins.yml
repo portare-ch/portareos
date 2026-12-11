@@ -51,6 +51,8 @@ jobs:
             echo
             cat "${RUNNER_TEMP}/bump-report.md"
             echo
+            echo "Every package's patches apply to its new source; a pin they"
+            echo "do not apply to is under Skipped and was left where it was."
             echo "Nothing here has been built. Assign this pull request to"
             echo "start a build, or merge it and let the nightly pick it up."
           } > "${RUNNER_TEMP}/pr-body.md"
