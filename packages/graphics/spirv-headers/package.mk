@@ -6,8 +6,8 @@ PKG_NAME="spirv-headers"
 # The SPIRV-Headers pkg_version needs to match the compatible (known_good) glslang pkg_version.
 # https://raw.githubusercontent.com/KhronosGroup/glslang/${PKG_VERSION}/known_good.json
 # When updating glslang pkg_version please update to the known_good spirv-headers pkg_version.
-PKG_VERSION="496543121ce6419f23d6fa5d7194ba66c36212d2"
-PKG_SHA256="a9bb9c48713245eacf97cc539b6f1d45405a92d8813f8b82e635f0a085ee9898"
+PKG_VERSION="fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
+PKG_SHA256="392a1bdee677e72186fa1bebca50231bc66a3c266ea3288a8aec5f2ff61e0074"
 PKG_LICENSE="MIT"
 PKG_SITE="https://github.com/KhronosGroup/SPIRV-headers"
 PKG_URL="https://github.com/KhronosGroup/SPIRV-headers/archive/${PKG_VERSION}.tar.gz"
