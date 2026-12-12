@@ -2,8 +2,8 @@
 # Copyright (C) 2026-present PortareOS (https://github.com/portare-ch)
 
 PKG_NAME="armn64-lr"
-PKG_VERSION="79e2213ab4228b07f3702022627ba67fabf2a9d1" # v1.5
-PKG_SHA256="96d132106463877b492bbd16ae92f799794574c49cac242369bc5e157c550d32"
+PKG_VERSION="291f9a1bec07060ae873cf6a3d1e069e3bac0103" # v1.6
+PKG_SHA256="b90585f9b5a41c2fcc18d7d0df37679ca007379f788ac1a8244f7841213a44fb"
 PKG_LICENSE="GPL-2.0"
 PKG_SITE="https://github.com/MagnominusGit/armN64"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
