@@ -2,8 +2,8 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="swanstation-lr"
-PKG_VERSION="631f0fb31b809e0f889d7c551fe695788e39c1d3"
-PKG_SHA256="a7da357d6eea94b5b88c0cbb8d6d55980d027af34eac96fcd88496ec11202852"
+PKG_VERSION="c79458aa0b1ec2b19705e4d1f2a9971db9b2590e"
+PKG_SHA256="3d26764ff42abfb1bc4a678eb59db4cdc92baa66569d8041f0ad0400f6b5b0e2"
 PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/libretro/swanstation"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
