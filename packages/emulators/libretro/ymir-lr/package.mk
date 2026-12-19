@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present PortareOS (https://github.com/portare-ch)
 
 PKG_NAME="ymir-lr"
-PKG_VERSION="d49c0868cf9998d279394498ad0cd0efbd102ccb" # v0.4.1
+PKG_VERSION="e4a0e0792f9aa29f3151ea45e202cb25f71a7109" # v0.4.3
 PKG_LICENSE="GPL-3.0-only"
 PKG_SITE="https://github.com/ymir-emu/Ymir"
 PKG_URL="${PKG_SITE}.git"

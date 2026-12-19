@@ -2,8 +2,8 @@
 # Copyright (C) 2026-present PortareOS (https://github.com/portare-ch)
 
 PKG_NAME="mesence-lr"
-PKG_VERSION="10c91ddd0785f371f36c6e287a95ce8563ad6670"
-PKG_SHA256="530300f32ed77cce9fc98702e07a77be2f6e1543590ba8d6ca034571d5af8e5d"
+PKG_VERSION="55c88c31149ec215c3566f574871dc4c9a3908c8"
+PKG_SHA256="c4cd8fc2655826b62b001b15eacec940e2ce4f8537002cb0ff7dffdc3c0adba7"
 PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/libretro/MesenCE"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"

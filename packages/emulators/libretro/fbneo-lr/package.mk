@@ -2,8 +2,8 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="fbneo-lr"
-PKG_VERSION="9ca62cec02f6b9a59213bfb510ab42951c1d27a3"
-PKG_SHA256="0ed53d1846a21aa6db9f068b891a67c3aff237e43ac6f3b43b31a05a8f7a528d"
+PKG_VERSION="5c1e822e6e4436ac90d1fcd3848b783561b90393"
+PKG_SHA256="03ec40e933050b3afe79d9d99141d144a9f25a0484c57e9c204f211c9a2222c8"
 PKG_LICENSE="Non-commercial"
 PKG_SITE="https://github.com/libretro/FBNeo"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
