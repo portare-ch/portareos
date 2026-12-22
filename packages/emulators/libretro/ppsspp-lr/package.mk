@@ -2,7 +2,7 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="ppsspp-lr"
-PKG_VERSION="30ac244e064748164c2ea4a135a597761aa1ab63" # v2.0
+PKG_VERSION="267700baf996270cbc17dc8df31d6f817f6a25b2" # v2.0.1
 PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://github.com/hrydgard/ppsspp"
 PKG_URL="${PKG_SITE}.git"

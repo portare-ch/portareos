@@ -3,8 +3,8 @@
 # Copyright (C) 2026-present PortareOS (https://github.com/portare-ch)
 
 PKG_NAME="libretro-database"
-PKG_VERSION="c6bfd134a1161805429f1cd28c7a981d25df7b78"
-PKG_SHA256="8c174cb01ef219c46d92a9e1b321a380e9a7c2fbd81ad66262d3059260d54035"
+PKG_VERSION="f6732281e42e95caf5020b216f0af47234945901"
+PKG_SHA256="8dbe3f397cfdf9e4ba5fddf4ecd5dcaca91849a40f0d0de8ecc088d55942c88f"
 PKG_LICENSE=""
 PKG_SITE="https://github.com/libretro/libretro-database"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
