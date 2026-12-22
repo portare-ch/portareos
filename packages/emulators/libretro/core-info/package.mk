@@ -2,8 +2,8 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="core-info"
-PKG_VERSION="eac3a2784d428444aa2bd472039b5c5540141af1"
-PKG_SHA256="5420b7d977b71ea80d83678f4e540c7c49fc16633eae07c937818c9deaca83e7"
+PKG_VERSION="949b1ff9db5ff6790e78c874c6a16dbe5cf3bb21"
+PKG_SHA256="8db23e6f4e05a506dd48972d6d1ef4fcaa69d6f5eded1f77797beac297fd24b1"
 PKG_LICENSE="MIT"
 PKG_SITE="https://github.com/libretro/libretro-core-info"
 PKG_URL="https://github.com/libretro/libretro-core-info/archive/${PKG_VERSION}.tar.gz"
