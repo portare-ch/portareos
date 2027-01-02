@@ -2,8 +2,8 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="genesis-plus-gx-lr"
-PKG_VERSION="51348f65738b0c75f4b8b4488fbc67645e3769af"
-PKG_SHA256="b7714f7956e36403f4c064af7c78b903c975e6fb5f2e373c14389b92c2f49848"
+PKG_VERSION="61e35e310afe994d02d1dac4bae49697a892e8c8"
+PKG_SHA256="0c1d1fda234f7235926d6be66c655d92c49aed516becc8f4520ca170d7dec52c"
 PKG_LICENSE="Non-commercial"
 PKG_SITE="https://github.com/libretro/Genesis-Plus-GX"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"

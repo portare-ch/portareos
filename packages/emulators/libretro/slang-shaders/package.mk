@@ -2,8 +2,8 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="slang-shaders"
-PKG_VERSION="3f4b8a3570d77de3f954effe053f62e855350885"
-PKG_SHA256="aa5ef36a73ce85f326cbf3926acd726567db1a323fbb55a32bd4ca040c491e15"
+PKG_VERSION="b928704cf8fc74e815509045270bcdbbfce24b29"
+PKG_SHA256="00468af8f0ed5955cad5edb40c3cef5fccffbdac58f127eb3fdfa3ad8dabcdab"
 PKG_LICENSE=""
 PKG_SITE="https://github.com/libretro/slang-shaders"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
